@@ -1385,4 +1385,17 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   initArchitecturalHeroAnimations();
+
+  // 2027 Navbar Scroll Progress Hairline
+  const scrollProgressEl = document.getElementById('nav-scroll-progress');
+  if (scrollProgressEl) {
+    const updateScrollProgress = () => {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      scrollProgressEl.style.width = `${pct}%`;
+    };
+    window.addEventListener('scroll', updateScrollProgress, { passive: true });
+    updateScrollProgress();
+  }
 });

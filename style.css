@@ -714,6 +714,281 @@ ol {
   border-color: rgba(255, 255, 255, 0.14);
 }
 
+/* ==========================================================================
+   2027 ARCHITECTURAL MINIMAL NAVBAR (Ishan Lakhani Inspired)
+   ========================================================================== */
+.header.arch-header {
+  position: fixed;
+  top: 0 !important;
+  left: 0;
+  right: 0;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  z-index: 1000;
+  pointer-events: auto;
+  background: rgba(250, 249, 245, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-base);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+[data-theme="dark"] .header.arch-header {
+  background: rgba(14, 19, 26, 0.88);
+  border-bottom-color: rgba(255, 255, 255, 0.14);
+}
+
+.header.arch-header.scrolled {
+  background: rgba(250, 249, 245, 0.84);
+  box-shadow: 0 8px 28px -12px rgba(20, 24, 25, 0.1);
+}
+
+[data-theme="dark"] .header.arch-header.scrolled {
+  background: rgba(14, 19, 26, 0.82);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.55);
+}
+
+.arch-nav-frame {
+  width: 100%;
+  max-width: 1440px;
+  height: 60px;
+  margin: 0 auto;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  border-left: 1px solid var(--border-base);
+  border-right: 1px solid var(--border-base);
+}
+
+.arch-nav-left {
+  display: flex;
+  align-items: stretch;
+}
+
+.arch-brand {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 20px;
+  font-family: 'Inter', sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 120%;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  text-decoration: none;
+  border-right: 1px solid var(--border-base);
+  transition: color 0.2s ease, background-color 0.2s ease;
+  white-space: nowrap;
+}
+
+.arch-brand:hover {
+  color: var(--primary);
+}
+
+.arch-nav-menu {
+  display: none;
+  align-items: stretch;
+}
+
+@media (min-width: 768px) {
+  .arch-nav-menu {
+    display: flex;
+  }
+}
+
+.arch-nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 22px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 150%;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  border-right: 1px solid var(--border-base);
+  transition: color 0.25s ease, background-color 0.25s ease;
+}
+
+.arch-nav-link:hover,
+.arch-nav-link.active {
+  color: var(--text-primary);
+  background-color: rgba(234, 108, 17, 0.08);
+}
+
+[data-theme="dark"] .arch-nav-link:hover,
+[data-theme="dark"] .arch-nav-link.active {
+  color: #ffffff;
+  background-color: rgba(249, 115, 22, 0.12);
+}
+
+.arch-nav-link.active {
+  font-weight: 500;
+  color: var(--primary);
+}
+
+/* 4-Corner L-Bracket Hover Expansion (Ishan Style) */
+.arch-nav-link .nav-corner {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  opacity: 0;
+  pointer-events: none;
+  border-color: var(--primary);
+  border-style: solid;
+  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.arch-nav-link .nav-corner-tl {
+  top: 8px;
+  left: 8px;
+  border-width: 1.5px 0 0 1.5px;
+}
+
+.arch-nav-link .nav-corner-tr {
+  top: 8px;
+  right: 8px;
+  border-width: 1.5px 1.5px 0 0;
+}
+
+.arch-nav-link .nav-corner-bl {
+  bottom: 8px;
+  left: 8px;
+  border-width: 0 0 1.5px 1.5px;
+}
+
+.arch-nav-link .nav-corner-br {
+  bottom: 8px;
+  right: 8px;
+  border-width: 0 1.5px 1.5px 0;
+}
+
+.arch-nav-link:hover .nav-corner,
+.arch-nav-link.active .nav-corner {
+  width: 15px;
+  height: 15px;
+  opacity: 1;
+}
+
+.arch-nav-link:hover .nav-corner-tl,
+.arch-nav-link.active .nav-corner-tl { top: 0; left: 0; }
+.arch-nav-link:hover .nav-corner-tr,
+.arch-nav-link.active .nav-corner-tr { top: 0; right: 0; }
+.arch-nav-link:hover .nav-corner-bl,
+.arch-nav-link.active .nav-corner-bl { bottom: 0; left: 0; }
+.arch-nav-link:hover .nav-corner-br,
+.arch-nav-link.active .nav-corner-br { bottom: 0; right: 0; }
+
+/* Right Side: Theme Toggle + 245px Availability Cell */
+.arch-nav-right {
+  display: flex;
+  align-items: stretch;
+}
+
+.arch-theme-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  background: transparent;
+  border: none;
+  border-left: 1px solid var(--border-base);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.arch-theme-btn:hover {
+  color: var(--primary);
+  background-color: rgba(234, 108, 17, 0.08);
+}
+
+.arch-theme-btn .material-symbols-outlined {
+  font-size: 20px;
+}
+
+.arch-availability-cell {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 20px;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  border-left: 1px solid var(--border-base);
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+@media (min-width: 768px) {
+  .arch-availability-cell {
+    display: inline-flex;
+    width: 245px;
+  }
+}
+
+.arch-availability-cell:hover {
+  background-color: rgba(234, 108, 17, 0.08);
+  color: var(--primary);
+}
+
+.arch-status-dot-wrap {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.arch-status-halo {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: rgba(234, 108, 17, 0.35);
+  animation: archStatusPulse 2s ease-in-out infinite;
+}
+
+.arch-status-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+@keyframes archStatusPulse {
+  0%, 100% { transform: scale(0.85); opacity: 0.9; }
+  50% { transform: scale(1.45); opacity: 0.25; }
+}
+
+.arch-mobile-toggle {
+  margin: auto 12px;
+}
+
+/* 2027 Scroll Progress Hairline */
+.nav-scroll-progress {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 2px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--primary), #fb923c);
+  pointer-events: none;
+  transition: width 0.08s linear;
+}
+
 [data-theme="dark"] .header.scrolled .header-container {
   background: rgba(10, 13, 16, 0.94);
   border-color: rgba(249, 115, 22, 0.28);
