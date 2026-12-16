@@ -533,7 +533,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       // Main Emerald Sine Wave
       ctx.beginPath();
-      ctx.strokeStyle = '#22C55E';
+      ctx.strokeStyle = '#EA6C11';
       ctx.lineWidth = 2;
       ctx.shadowColor = 'rgba(34, 197, 94, 0.6)';
       ctx.shadowBlur = 10;
@@ -871,12 +871,12 @@ document.addEventListener('DOMContentLoaded', () => {
       switch (cleanCmd) {
         case 'help':
           resp.innerHTML = `Available commands:<br>
-            • <span style="color:#22C55E">skills</span> - View core technical stack<br>
-            • <span style="color:#22C55E">services</span> - View development services<br>
-            • <span style="color:#22C55E">contact</span> - Get direct contact information<br>
-            • <span style="color:#22C55E">ping</span> - Network health check<br>
-            • <span style="color:#22C55E">clear</span> - Clear terminal output<br>
-            • <span style="color:#22C55E">exit</span> - Close terminal window`;
+            • <span style="color:#F97316">skills</span> - View core technical stack<br>
+            • <span style="color:#F97316">services</span> - View development services<br>
+            • <span style="color:#F97316">contact</span> - Get direct contact information<br>
+            • <span style="color:#F97316">ping</span> - Network health check<br>
+            • <span style="color:#F97316">clear</span> - Clear terminal output<br>
+            • <span style="color:#F97316">exit</span> - Close terminal window`;
           break;
         case 'skills':
           resp.innerHTML = `Backend: PHP 8.3, Laravel (Lead), Node.js, RESTful APIs, WebSockets<br>
@@ -903,7 +903,7 @@ document.addEventListener('DOMContentLoaded', () => {
             LinkedIn: linkedin.com/in/patel-parth-9a3a88282`;
           break;
         case 'ping':
-          resp.innerHTML = `<span style="color:#22C55E">PONG parth.dev (192.0.2.1): 56 data bytes</span><br>
+          resp.innerHTML = `<span style="color:#F97316">PONG parth.dev (192.0.2.1): 56 data bytes</span><br>
             64 bytes from 192.0.2.1: icmp_seq=1 ttl=58 time=11.4 ms<br>
             64 bytes from 192.0.2.1: icmp_seq=2 ttl=58 time=12.1 ms<br>
             --- parth.dev ping statistics: 0% packet loss, cluster healthy ---`;
@@ -974,7 +974,7 @@ document.addEventListener('DOMContentLoaded', () => {
       toast.style.left = '50%';
       toast.style.transform = 'translateX(-50%) translateY(20px)';
       toast.style.backgroundColor = '#15191C';
-      toast.style.color = '#22C55E';
+      toast.style.color = '#F97316';
       toast.style.border = '1px solid rgba(34, 197, 94, 0.4)';
       toast.style.padding = '10px 20px';
       toast.style.borderRadius = '8px';
@@ -1005,7 +1005,7 @@ document.addEventListener('DOMContentLoaded', () => {
       name: 'Laravel',
       color: '#FF2D20',
       rgb: '255, 45, 32',
-      iconImg: 'assets/laravel-framework-logo.png',
+      iconImg: 'assets/tech-icons/laravel.svg',
       floatAnim: 'techFloat4',
       duration: '9.0s',
       delay: '0.2s',
@@ -1017,7 +1017,7 @@ document.addEventListener('DOMContentLoaded', () => {
       name: 'React',
       color: '#61DAFB',
       rgb: '97, 218, 251',
-      iconImg: 'assets/react.png',
+      iconImg: 'assets/tech-icons/react.svg',
       floatAnim: 'techFloat2',
       duration: '8.2s',
       delay: '0.3s',
@@ -1029,7 +1029,7 @@ document.addEventListener('DOMContentLoaded', () => {
       name: 'Vue.js',
       color: '#4FC08D',
       rgb: '79, 192, 141',
-      iconImg: 'assets/vuejs.png',
+      iconImg: 'assets/tech-icons/vuejs.svg',
       floatAnim: 'techFloat3',
       duration: '7.5s',
       delay: '0.6s',
@@ -1041,7 +1041,7 @@ document.addEventListener('DOMContentLoaded', () => {
       name: 'PHP',
       color: '#777BB4',
       rgb: '119, 123, 180',
-      iconImg: 'assets/php.png',
+      iconImg: 'assets/tech-icons/php.svg',
       floatAnim: 'techFloat1',
       duration: '6.5s',
       delay: '0.1s',
@@ -1053,7 +1053,7 @@ document.addEventListener('DOMContentLoaded', () => {
       name: 'JavaScript',
       color: '#F7DF1E',
       rgb: '247, 223, 30',
-      iconImg: 'assets/javascript-logo.png',
+      iconImg: 'assets/tech-icons/javascript.svg',
       floatAnim: 'techFloat6',
       duration: '7.8s',
       delay: '0.8s',
@@ -1065,7 +1065,7 @@ document.addEventListener('DOMContentLoaded', () => {
       name: 'HTML5',
       color: '#E34F26',
       rgb: '227, 79, 38',
-      iconImg: 'assets/html-logo.png',
+      iconImg: 'assets/tech-icons/html5.svg',
       floatAnim: 'techFloat5',
       duration: '6.8s',
       delay: '0.7s',
@@ -1077,7 +1077,7 @@ document.addEventListener('DOMContentLoaded', () => {
       name: 'MySQL',
       color: '#4479A1',
       rgb: '68, 121, 161',
-      iconImg: 'assets/mysql.png',
+      iconImg: 'assets/tech-icons/mysql.svg',
       floatAnim: 'techFloat2',
       duration: '6.2s',
       delay: '1.0s',
@@ -1089,7 +1089,7 @@ document.addEventListener('DOMContentLoaded', () => {
       name: 'Bootstrap',
       color: '#7952B3',
       rgb: '121, 82, 179',
-      iconImg: 'assets/bootstrap-framework-logo.png',
+      iconImg: 'assets/tech-icons/bootstrap.svg',
       floatAnim: 'techFloat1',
       duration: '8.8s',
       delay: '0.5s',
@@ -1101,7 +1101,7 @@ document.addEventListener('DOMContentLoaded', () => {
       name: 'jQuery',
       color: '#0769AD',
       rgb: '7, 105, 173',
-      iconImg: 'assets/jquery.png',
+      iconImg: 'assets/tech-icons/jquery.svg',
       floatAnim: 'techFloat3',
       duration: '9.5s',
       delay: '0.4s',
@@ -1113,7 +1113,7 @@ document.addEventListener('DOMContentLoaded', () => {
       name: 'Java',
       color: '#007396',
       rgb: '0, 115, 150',
-      iconImg: 'assets/java.png',
+      iconImg: 'assets/tech-icons/java.svg',
       floatAnim: 'techFloat4',
       duration: '7.0s',
       delay: '1.2s',
@@ -1125,7 +1125,7 @@ document.addEventListener('DOMContentLoaded', () => {
       name: 'C Language',
       color: '#A8B9CC',
       rgb: '168, 185, 204',
-      iconImg: 'assets/c-language-logo.png',
+      iconImg: 'assets/tech-icons/c.svg',
       floatAnim: 'techFloat6',
       duration: '7.5s',
       delay: '0.9s',
@@ -1250,6 +1250,139 @@ document.addEventListener('DOMContentLoaded', () => {
     requestAnimationFrame(updateParallax);
   };
 
-  // Initialize the 3D Tech Ecosystem
-  init3DTechEcosystem();
+  /* --------------------------------------------------------------------------
+     10. Architectural Hero Animations (Char Blur-Fade, Word Stagger, Typewriter & Count-Up)
+     -------------------------------------------------------------------------- */
+  const initArchitecturalHeroAnimations = () => {
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // 1. Per-character blur-fade stagger on eyebrow and main heading (word-wrapped to prevent mid-word breaks)
+    const charTargets = document.querySelectorAll('[data-char-stagger]');
+    charTargets.forEach((el, blockIdx) => {
+      const words = el.textContent.trim().split(/\s+/);
+      el.textContent = '';
+      const spans = [];
+      let charCounter = 0;
+      words.forEach((word, wIdx) => {
+        const wordWrap = document.createElement('span');
+        wordWrap.style.display = 'inline-block';
+        wordWrap.style.whiteSpace = 'nowrap';
+        for (let i = 0; i < word.length; i++) {
+          const span = document.createElement('span');
+          span.className = 'char-stagger';
+          span.textContent = word[i];
+          span.style.transitionDelay = `${blockIdx * 160 + charCounter * 16}ms`;
+          wordWrap.appendChild(span);
+          spans.push(span);
+          charCounter++;
+        }
+        el.appendChild(wordWrap);
+        if (wIdx < words.length - 1) {
+          el.appendChild(document.createTextNode(' '));
+          charCounter++;
+        }
+      });
+      if (prefersReducedMotion) {
+        spans.forEach((s) => s.classList.add('is-animated'));
+      } else {
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            spans.forEach((s) => s.classList.add('is-animated'));
+          });
+        });
+      }
+    });
+
+    // 2. Per-word stagger on hero subtitle
+    const wordTargets = document.querySelectorAll('[data-word-stagger]');
+    wordTargets.forEach((el) => {
+      const words = el.textContent.trim().split(/\s+/);
+      el.textContent = '';
+      const spans = [];
+      words.forEach((word, idx) => {
+        const span = document.createElement('span');
+        span.className = 'word-stagger';
+        span.textContent = word;
+        span.style.transitionDelay = `${240 + idx * 22}ms`;
+        el.appendChild(span);
+        if (idx < words.length - 1) {
+          el.appendChild(document.createTextNode(' '));
+        }
+        spans.push(span);
+      });
+      if (prefersReducedMotion) {
+        spans.forEach((s) => s.classList.add('is-animated'));
+      } else {
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            spans.forEach((s) => s.classList.add('is-animated'));
+          });
+        });
+      }
+    });
+
+    // 3. Rotating Instrument Serif Typewriter
+    const twEl = document.getElementById('hero-typewriter-word');
+    if (twEl && !prefersReducedMotion) {
+      const words = [
+        { text: 'Scale', color: '#ea6c11' },
+        { text: 'Perform', color: '#00a825' },
+        { text: 'Convert', color: '#2563eb' },
+        { text: 'Endure', color: '#ea6c11' }
+      ];
+      let wordIdx = 0;
+      let charIdx = words[0].text.length;
+      let isDeleting = true;
+
+      const tick = () => {
+        const current = words[wordIdx];
+        twEl.style.color = current.color;
+
+        if (isDeleting) {
+          charIdx--;
+          twEl.textContent = current.text.slice(0, Math.max(0, charIdx));
+          if (charIdx <= 0) {
+            isDeleting = false;
+            wordIdx = (wordIdx + 1) % words.length;
+            setTimeout(tick, 280);
+            return;
+          }
+          setTimeout(tick, 45);
+        } else {
+          charIdx++;
+          twEl.textContent = current.text.slice(0, charIdx);
+          if (charIdx >= current.text.length) {
+            isDeleting = true;
+            setTimeout(tick, 1800);
+            return;
+          }
+          setTimeout(tick, 80);
+        }
+      };
+
+      setTimeout(tick, 1800);
+    }
+
+    // 4. Hero Metric Count-Up on Load
+    const metricEls = document.querySelectorAll('.hero-countup');
+    metricEls.forEach((el) => {
+      const target = parseInt(el.getAttribute('data-target'), 10);
+      if (Number.isNaN(target) || prefersReducedMotion) return;
+      const duration = 900;
+      const startTime = performance.now();
+      const step = (now) => {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = String(Math.round(eased * target));
+        if (progress < 1) {
+          requestAnimationFrame(step);
+        } else {
+          el.textContent = String(target);
+        }
+      };
+      requestAnimationFrame(step);
+    });
+  };
+
+  initArchitecturalHeroAnimations();
 });
