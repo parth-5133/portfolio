@@ -1,0 +1,108 @@
+@import "tailwindcss";
+@import "../styles/portfolio.css" layer(components);
+
+/* Use :is() so dark: utilities always outrank light utilities cleanly */
+@custom-variant dark (&:is([data-theme="dark"], [data-theme="dark"] *));
+
+/* Active nav state on /projects */
+.arch-nav-link.is-current {
+  color: var(--primary);
+}
+
+.arch-nav-link.is-current .nav-corner {
+  opacity: 1;
+}
+
+/* Dark mode consistency fixes for shared architectural header & footer */
+[data-theme="dark"] .header.arch-header {
+  background: rgba(14, 19, 26, 0.92);
+  border-bottom-color: rgba(255, 255, 255, 0.14);
+}
+
+[data-theme="dark"] .header.arch-header.scrolled {
+  background: rgba(14, 19, 26, 0.94);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.55);
+}
+
+[data-theme="dark"] .arch-brand,
+[data-theme="dark"] .arch-availability-cell,
+[data-theme="dark"] .arch-theme-btn {
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .arch-nav-link {
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .arch-nav-link:hover,
+[data-theme="dark"] .arch-nav-link.is-current {
+  color: #f97316;
+}
+
+[data-theme="dark"] .footer {
+  background-color: #090d12;
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .footer-link {
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .footer-link:hover {
+  color: #f97316;
+}
+
+[data-theme="dark"] .footer-tag-item {
+  background-color: #141b24;
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .footer-tool-btn {
+  background-color: #141b24;
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .footer-tool-btn:hover {
+  border-color: #f97316;
+  color: #f97316;
+}
+
+/* Remove native browser dropdown arrow where custom Material icon is used */
+.form-select {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  background-image: none !important;
+}
+
+/* Floating buttons stack with clean separation and no overlap on footer text */
+.floating-stack {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.floating-stack .back-to-top-btn,
+.floating-stack .whatsapp-float-btn {
+  position: relative;
+  right: auto;
+  bottom: auto;
+}
+
+.footer-copyright-row {
+  padding-right: 84px;
+}
+
+@media (max-width: 640px) {
+  .footer-copyright-row {
+    padding-right: 0;
+    padding-bottom: 72px;
+  }
+}
