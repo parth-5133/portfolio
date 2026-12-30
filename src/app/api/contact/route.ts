@@ -86,62 +86,12 @@ export async function POST(req: Request) {
       });
     }
 
-    // Option 2: Send via FormSubmit AJAX endpoint with strict response validation
-    const origin =
-      req.headers.get('origin') ||
-      process.env.NEXT_PUBLIC_SITE_URL ||
-      'https://parth-portfolio-56.vercel.app';
-
-    const formSubmitRes = await fetch(`https://formsubmit.co/ajax/${RECIPIENT_EMAIL}`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-        Origin: origin,
-        Referer: `${origin}/`,
-      },
-      body: JSON.stringify({
-        name,
-        email,
-        inquiry_category: inquiry,
-        budget_scope: budget,
-        message,
-        _subject: `New Project Proposal from ${name}`,
-        _template: 'table',
-        _captcha: 'false',
-        _replyto: email,
-      }),
-    });
-
-    const formSubmitData = (await formSubmitRes.json().catch(() => ({}))) as {
-      success?: string | boolean;
-      message?: string;
-    };
-
-    const isSuccess =
-      formSubmitRes.ok &&
-      (formSubmitData.success === true || formSubmitData.success === 'true');
-
-    if (!isSuccess) {
-      const rawMessage = formSubmitData.message || '';
-      const needsActivation = /activation|confirm|activate/i.test(rawMessage);
-
-      return NextResponse.json(
-        {
-          ok: false,
-          needsActivation,
-          message: needsActivation
-            ? `FormSubmit requires one-time activation! Please open ${RECIPIENT_EMAIL} (check Spam too) and click "Activate Form", then retry.`
-            : rawMessage || `Unable to send automatically right now. Please email ${RECIPIENT_EMAIL}.`,
-        },
-        { status: 502 }
-      );
-    }
-
+    // Option 2: No server email key configured — let the browser submit directly to FormSubmit
+    // (FormSubmit blocks serverless/datacenter IPs, so browser-side AJAX is reliable.)
     return NextResponse.json({
-      ok: true,
-      provider: 'formsubmit',
-      message: `Thank you, ${name}! Your project proposal has been sent to ${RECIPIENT_EMAIL}.`,
+      ok: false,
+      fallback: 'formsubmit',
+      recipient: RECIPIENT_EMAIL,
     });
   } catch (err) {
     console.error('Contact API error:', err);

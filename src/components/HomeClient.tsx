@@ -219,22 +219,82 @@ export function HomeClient() {
 
     setSubmitting(true);
     try {
+      const cleanName = name.trim();
+      const cleanEmail = email.trim();
+      const cleanInquiry = inquiryLabels[inquiry] || inquiry;
+      const cleanBudget = budgetLabels[budget] || budget;
+      const cleanMessage = message.trim();
+
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          name: name.trim(),
-          email: email.trim(),
-          inquiry: inquiryLabels[inquiry] || inquiry,
-          budget: budgetLabels[budget] || budget,
-          message: message.trim(),
+          name: cleanName,
+          email: cleanEmail,
+          inquiry: cleanInquiry,
+          budget: cleanBudget,
+          message: cleanMessage,
         }),
       });
 
       const data = (await res.json().catch(() => ({}))) as {
         ok?: boolean;
+        fallback?: string;
+        recipient?: string;
         message?: string;
       };
+
+      // If server has no RESEND_API_KEY, submit directly from browser to FormSubmit
+      if (data.fallback === 'formsubmit') {
+        const recipient = data.recipient || 'patelparth5133@gmail.com';
+        const fsRes = await fetch(`https://formsubmit.co/ajax/${recipient}`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            name: cleanName,
+            email: cleanEmail,
+            inquiry_category: cleanInquiry,
+            budget_scope: cleanBudget,
+            message: cleanMessage,
+            _subject: `New Project Proposal from ${cleanName}`,
+            _template: 'table',
+            _captcha: 'false',
+            _replyto: cleanEmail,
+          }),
+        });
+
+        const fsData = (await fsRes.json().catch(() => ({}))) as {
+          success?: string | boolean;
+          message?: string;
+        };
+
+        const fsOk = fsRes.ok && (fsData.success === true || fsData.success === 'true');
+        if (!fsOk) {
+          const rawMessage = fsData.message || '';
+          const needsActivation = /activation|confirm|activate/i.test(rawMessage);
+          setFeedback({
+            ok: false,
+            text: needsActivation
+              ? `FormSubmit requires one-time activation! Please open ${recipient} (check Spam too) and click "Activate Form", then retry.`
+              : rawMessage || `Unable to send message automatically. Please email directly at ${recipient}.`,
+          });
+          return;
+        }
+
+        setFeedback({
+          ok: true,
+          text: `Thank you, ${cleanName}! Your proposal has been sent to ${recipient}.`,
+        });
+        setName('');
+        setEmail('');
+        setMessage('');
+        setInquiry('project');
+        setBudget('hourly');
+        return;
+      }
 
       if (!res.ok || !data.ok) {
         setFeedback({
@@ -250,7 +310,7 @@ export function HomeClient() {
         ok: true,
         text:
           data.message ||
-          `Thank you, ${name.trim()}! Your proposal has been sent to patelparth5133@gmail.com.`,
+          `Thank you, ${cleanName}! Your proposal has been sent to patelparth5133@gmail.com.`,
       });
       setName('');
       setEmail('');
